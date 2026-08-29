@@ -1,3 +1,7 @@
+
+# ==== this is old version which used antigen, just here for documentation now... ====
+
+
 # should high up top, anything requiring user input must be above this
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
