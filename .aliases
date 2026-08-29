@@ -21,19 +21,23 @@ command -v podman > /dev/null 2>&1 \
   && alias docker='podman'
 
 # ls
-alias ll='ls -alF'
+alias ll='ls -laF'
 alias la='ls -A'
 alias l='ls -CF'
 
 # git
-alias gl='git log --graph --oneline'
-alias gla='gl --all'
-alias gs='git status'
-alias gf='git fetch --all --prune'
-alias gp='git pull --ff-only'
-alias gd='git diff'
+alias g-stash-staged='git stash push --staged'
+alias g-stash-unstaged-untracked='git stash push --keep-index --include-untracked'
+alias g-stash-unstaged='git stash push --keep-index'
 alias ga='git add'
 alias gc='git commit'
+alias gd-staged='gd --staged'
+alias gd='git diff'
+alias gf='git fetch --all --prune'
+alias gl='git log --graph --oneline'
+alias gla='gl --all'
+alias gp='git pull --ff-only'
+alias gs='git status'
 
 # terraform
 alias t='terraform'
@@ -60,3 +64,4 @@ command -v open-lens > /dev/null 2>&1 \
 # netcat
 command -v ncat > /dev/null 2>&1 \
   && alias nc='ncat'
+
