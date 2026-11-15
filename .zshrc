@@ -10,6 +10,14 @@
 # # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 # [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+
+# prompt customization
+export PROMPT=$'%B%S%F{black}%K{yellow}╭─ %~ %k%f%s%b\n%B%S%F{black}%K{yellow}╰─ %(!.#.$) %k%f%s%b'
+export RPROMPT='%B%S%F{black}%K{yellow}%D %*%k%f%s%b'
+# ╭─ ~/dotfiles 
+# ╰─ $                                                                                                                                                                      26-11-16 0:44:50
+
+
 # modifications to PATH
 PATH="${HOME}/.local/bin:${PATH}"
 export PATH
