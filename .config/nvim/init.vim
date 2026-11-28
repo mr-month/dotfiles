@@ -89,6 +89,11 @@ if filereadable(expand("~/.vimrc.common"))
   source ~/.vimrc.common
 endif
 
+if filereadable(expand("~/.neovim-wsl-clipboard.vim"))
+  source ~/.neovim-wsl-clipboard.vim
+endif
+
+
 
 " ==== mappings
 " completion (Tab and Shift+Tab cycle through popup menu, Enter / Esc to select/close)
