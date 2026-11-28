@@ -60,3 +60,20 @@ autoload -Uz run-help-svn
 (( ${+aliases[run-help]} )) && unalias run-help
 alias help=run-help
 
+
+
+# Emacs-style baseline
+bindkey -e
+
+# Home / End
+bindkey "^[[H"  beginning-of-line
+bindkey "^[[F"  end-of-line
+bindkey "^[[1~" beginning-of-line
+bindkey "^[[4~" end-of-line
+
+# word movement
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[1;3C" forward-word
+bindkey "^[[1;3D" backward-word
+
