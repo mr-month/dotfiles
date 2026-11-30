@@ -21,6 +21,7 @@ command -v podman > /dev/null 2>&1 \
   && alias docker='podman'
 
 # ls
+alias ls='ls --color=auto'
 alias ll='ls -laF'
 alias la='ls -A'
 alias l='ls -CF'
