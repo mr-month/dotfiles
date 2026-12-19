@@ -48,8 +48,21 @@ export EDITOR="$VISUAL"
 
 #### history {{{
 
-# do not share history, thank you!
-unsetopt share_history
+[ -z "$HISTFILE" ] && HISTFILE="$HOME/.zsh_history"
+[ "$HISTSIZE" -lt 50000 ] && HISTSIZE=50000 # in memory
+[ "$SAVEHIST" -lt 10000 ] && SAVEHIST=10000 # in save file
+
+unsetopt share_history           # DO NOT share history across sessions
+
+setopt append_history            # append instead of overwrite (default but I like being explicit)
+unsetopt inc_append_history      # don't save after each command
+unsetopt inc_append_history_time # dtto but after command finishes
+
+setopt extended_history          # record timestamp + duration
+setopt hist_expire_dups_first    # expire duplicates first when trimming
+setopt hist_ignore_dups          # don't record consecutive duplicates
+setopt hist_ignore_space         # ignore commands starting with space
+setopt hist_verify               # show expanded history before executing
 
 #### }}}
 
