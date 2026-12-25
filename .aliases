@@ -66,3 +66,6 @@ command -v open-lens > /dev/null 2>&1 \
 command -v ncat > /dev/null 2>&1 \
   && alias nc='ncat'
 
+
+true # must be last, make sure the status code of this file is 0
+

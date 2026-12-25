@@ -1,0 +1,37 @@
+#compdef make
+
+_make() {
+    local mf target stripped
+    local -a targets
+    local -a exclude=(
+        .PHONY
+        .DEFAULT
+        .SUFFIXES
+    )
+
+    if [[ -f Makefile ]]; then
+        mf=Makefile
+    elif [[ -f makefile ]]; then
+        mf=makefile
+    else
+        return 1
+    fi
+
+    setopt localoptions extendedglob # needed for ## quantifier and for $match
+
+    while IFS= read -r line; do
+        stripped="${line%%\#*}" # strip comments
+        stripped="${stripped##[[:space:]]##}" # trim leading whitespace
+        [[ -z "$stripped" ]] && continue
+
+        if [[ "$stripped" == (#b)([a-zA-Z0-9._-]##):* ]]; then
+            target="${match[1]}"
+            (( ${exclude[(Ie)$target]} )) && continue
+            targets+=("$target")
+        fi
+    done < "$mf"
+
+    typeset -U targets # Deduplicate while preserving order
+    _describe 'make target' targets
+}
+

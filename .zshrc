@@ -1,5 +1,23 @@
 # vim: set filetype=zsh foldmethod=marker foldlevel=0:
 
+#### header and definitions {{{
+
+ZSHRC_FILE="${${(%):-%x}:A}"
+DOTFILES_DIR="${ZSHRC_FILE:h}"
+
+_debug_msg() {
+    print -u2 "$*"
+}
+
+_source_if_exists() {
+    [[ -f "$1" ]] \
+        && source "$1" \
+        || _debug_msg "failed to locate file '$1'"
+}
+
+#### }}}
+
+
 #### todos {{{
 
 # TODO: implement or mimic the behavior of these oh-my-zsh plugins/bundles:
@@ -41,7 +59,7 @@ command -v nvim > /dev/null 2>&1 \
   || export VISUAL='vim'
 export EDITOR="$VISUAL"
 
-[[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
+_source_if_exists "$HOME/.aliases"
 
 #### }}}
 
@@ -112,3 +130,63 @@ bindkey "^[[1;3D" backward-word
 
 #### }}}
 
+
+#### completions {{{
+
+__LAZY_COMP_DEBUG=n
+
+lazy_comp() {
+    # Lazy evaluation of completion generators.
+    # Supports: function name, string, or heredoc.
+    # The provided code must define a function named _<cmd> (where <cmd> is passed as first argument).
+    #
+    # Examples:
+    #   lazy_comp foo _foo_generator
+    #   lazy_comp bar 'bar completion zsh'
+    #   lazy_comp qwux <<'EOF'
+    #       qwux completion zsh
+    #   EOF
+
+    local cmd="$1"
+    local gen_func="_lazy_comp_gen_${cmd}"
+
+    [[ $__LAZY_COMP_DEBUG == y ]] \
+        && __lazy_comp_debug() { _debug_msg "lazy_comp ($1): $2"; } \
+        || __lazy_comp_debug() { :; }
+
+    __lazy_comp_debug "${cmd}" "setting up completion"
+
+    if (( $# == 1 )); then
+        __lazy_comp_debug "${cmd}" "generator recognized as heredoc"
+        eval "${gen_func}() { $(cat) }"
+    elif (( $# == 2 )); then
+        if whence -w "$2" 2>/dev/null | grep -q 'function'; then
+            __lazy_comp_debug "${cmd}" "generator recognized as function"
+            gen_func="$2"
+        else
+            __lazy_comp_debug "${cmd}" "generator recognized as string"
+            eval "${gen_func}() { $2 }"
+        fi
+    else
+        _debug_msg "lazy_comp: bad usage"
+        return 1
+    fi
+
+    eval "_${cmd}() {
+        unfunction _${cmd} 2>/dev/null
+        __lazy_comp_debug \"${cmd}\" \"running generator\"
+        ${gen_func}
+        _${cmd} \"\$@\"
+    }"
+
+    compdef "_${cmd}" "$cmd"
+}
+
+
+autoload -Uz compinit
+compinit
+autoload -Uz _git
+lazy_comp podman 'podman completion zsh'
+lazy_comp make '_source_if_exists "${DOTFILES_DIR}/completions/zsh/make.comp"'
+
+#### }}}
