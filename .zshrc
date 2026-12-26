@@ -184,7 +184,7 @@ lazy_comp() {
 
 
 autoload -Uz compinit
-compinit
+compinit -D # do not produce .zcompdump
 autoload -Uz _git
 lazy_comp podman 'podman completion zsh'
 lazy_comp make '_source_if_exists "${DOTFILES_DIR}/completions/zsh/make.comp"'
